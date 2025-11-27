@@ -1,0 +1,172 @@
+@import url(https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Caveat:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+:root {
+  /* Content layers */
+  --z-content-low: 10; /* Minor elevated content */
+  --z-content: 20; /* Standard elevated content */
+  --z-content-high: 30; /* Important content that needs prominence */
+
+  /* Navigation layers */
+  --z-nav-low: 100; /* Secondary navigation components */
+  --z-nav: 200; /* Primary navigation bars */
+  --z-nav-sticky: 300; /* Sticky navigation elements */
+
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+}
+
+:root {
+  /* Light Mode (Default - Clinical/Sterile feel) */
+  --background: hsl(210 20% 98%); /* Very light cool gray */
+  --foreground: hsl(215 25% 27%); /* Deep slate blue for text */
+
+  --surface: hsl(0 0% 100%); /* Pure white for panels */
+  --surface-foreground: hsl(215 25% 27%);
+  
+  --sidebar: hsl(210 20% 96%);
+  --sidebar-foreground: hsl(215 25% 27%);
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(215 25% 27%);
+
+  --popup: hsl(0 0% 100%);
+  --popup-foreground: hsl(215 25% 27%);
+
+  /* Primary: Surgical Blue - Trustworthy and clear */
+  --primary: hsl(212 100% 48%);
+  --primary-foreground: hsl(0 0% 100%);
+
+  /* Secondary: Soft Teal - For secondary actions/highlights */
+  --secondary: hsl(170 60% 45%);
+  --secondary-foreground: hsl(0 0% 100%);
+
+  /* Accent: Used for selection highlights on the 3D model */
+  --accent: hsl(212 100% 92%);
+  --accent-foreground: hsl(212 100% 40%);
+
+  --muted: hsl(210 20% 94%);
+  --muted-foreground: hsl(215 15% 50%);
+
+  --success: hsl(145 65% 42%);
+  --success-foreground: hsl(0 0% 100%);
+
+  --error: hsl(0 84% 60%);
+  --error-foreground: hsl(0 0% 100%);
+
+  --warning: hsl(35 90% 55%);
+  --warning-foreground: hsl(0 0% 100%);
+
+  --info: hsl(212 100% 48%);
+  --info-foreground: hsl(0 0% 100%);
+  --info-hover: hsl(212 100% 40%);
+  --info-active: hsl(212 100% 35%);
+
+  /* Specific Dental Colors */
+  --tooth-healthy: hsl(40 20% 95%);
+  --tooth-treatment: hsl(212 100% 48%);
+  --tooth-decay: hsl(0 84% 60%);
+  --tooth-implant: hsl(210 10% 60%);
+
+  --border: hsl(214 20% 90%);
+
+  /* Font Families */
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-heading: 'Space Grotesk', sans-serif;
+  --font-family-monospace: 'JetBrains Mono', monospace;
+  --font-family-cursive: 'Caveat', cursive;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows - Soft, diffused ambient occlusion style */
+  --shadow: 0 1px 2px 0 hsl(215 25% 27% / 0.05);
+  --shadow-md: 0 4px 6px -1px hsl(215 25% 27% / 0.1), 0 2px 4px -1px hsl(215 25% 27% / 0.06);
+  --shadow-lg: 0 10px 15px -3px hsl(215 25% 27% / 0.1), 0 4px 6px -2px hsl(215 25% 27% / 0.05);
+  --shadow-focus: 0 0 0 4px hsl(212 100% 48% / 0.2);
+
+  /* Animation */
+  --animation-duration-fast: 150ms;
+  --animation-duration-normal: 300ms;
+  --animation-duration-slow: 500ms;
+
+  /* Chart Colors */
+  --chart-color-1: hsl(212 100% 48%);
+  --chart-color-2: hsl(170 60% 45%);
+  --chart-color-3: hsl(280 60% 60%);
+  --chart-color-4: hsl(35 90% 55%);
+  --chart-color-5: hsl(0 84% 60%);
+}
+
+.dark {
+  /* Dark Mode - X-Ray / Darkroom feel */
+  --background: hsl(220 25% 10%);
+  --foreground: hsl(210 20% 90%);
+
+  --surface: hsl(220 25% 14%); /* Slightly lighter than bg */
+  --surface-foreground: hsl(210 20% 90%);
+
+  --sidebar: hsl(220 25% 12%);
+  --sidebar-foreground: hsl(210 20% 90%);
+
+  --card: hsl(220 25% 14%);
+  --card-foreground: hsl(210 20% 90%);
+
+  --popup: hsl(220 25% 16%);
+  --popup-foreground: hsl(210 20% 90%);
+
+  --primary: hsl(212 90% 60%); /* Brighter blue for dark mode visibility */
+  --primary-foreground: hsl(220 25% 10%);
+
+  --secondary: hsl(170 50% 55%);
+  --secondary-foreground: hsl(220 25% 10%);
+
+  --accent: hsl(212 50% 25%);
+  --accent-foreground: hsl(212 90% 80%);
+
+  --muted: hsl(220 20% 20%);
+  --muted-foreground: hsl(215 15% 65%);
+
+  --success: hsl(145 50% 50%);
+  --success-foreground: hsl(0 0% 100%);
+
+  --error: hsl(0 70% 65%);
+  --error-foreground: hsl(0 0% 100%);
+
+  --warning: hsl(35 80% 60%);
+  --warning-foreground: hsl(0 0% 100%);
+
+  --info: hsl(212 90% 60%);
+  --info-foreground: hsl(220 25% 10%);
+  --info-hover: hsl(212 90% 65%);
+  --info-active: hsl(212 90% 70%);
+
+  --border: hsl(220 20% 22%);
+  
+  --shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+  --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -1px hsl(0 0% 0% / 0.2);
+  --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.5), 0 4px 6px -2px hsl(0 0% 0% / 0.3);
+}
