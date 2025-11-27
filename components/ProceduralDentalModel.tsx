@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { ToothMesh } from "./ToothMesh";
 import { GumMesh } from "./GumMesh";
 import { useAllToothGeometries } from "../helpers/toothGeometryHooks";
+import { useGumGeometry } from "../helpers/useGumGeometry";
 import { sequentialToIso3950 } from "../helpers/iso3950Mapper";
 import { TransformControlsWrapper } from "./TransformControlsWrapper";
 import { ToothNumber } from "../helpers/iso3950ToothNumbers";
@@ -58,9 +59,13 @@ export const ProceduralDentalModel = ({
 }: ProceduralDentalModelProps) => {
   const totalTeeth = isKidMode ? 20 : 32;
   const teethPerJaw = isKidMode ? 10 : 16;
-  
+
   // Load tooth geometries from database
   const { data: geometryMap, isFetching } = useAllToothGeometries(isKidMode);
+
+  // Load gum geometries from database
+  const { data: upperGumData } = useGumGeometry('upper');
+  const { data: lowerGumData } = useGumGeometry('lower');
   
   // Show loading state while fetching geometries
   if (isFetching) {
@@ -183,23 +188,15 @@ export const ProceduralDentalModel = ({
       return userTransform;
     }
 
-    // Check if we have database transforms
+    // Check if we have database transforms (use as absolute values, not deltas)
     const geometryData = geometryMap.get(isoNumber);
-    if (geometryData) {
-      const position: [number, number, number] = geometryData.position 
-        ? [
-            proceduralPosition[0] + geometryData.position[0],
-            proceduralPosition[1] + geometryData.position[1],
-            proceduralPosition[2] + geometryData.position[2],
-          ]
+    if (geometryData && (geometryData.position || geometryData.rotation || geometryData.scale)) {
+      const position: [number, number, number] = geometryData.position
+        ? [geometryData.position[0], geometryData.position[1], geometryData.position[2]]
         : proceduralPosition;
 
       const rotation: [number, number, number] = geometryData.rotation
-        ? [
-            proceduralRotation[0] + geometryData.rotation[0],
-            proceduralRotation[1] + geometryData.rotation[1],
-            proceduralRotation[2] + geometryData.rotation[2],
-          ]
+        ? [geometryData.rotation[0], geometryData.rotation[1], geometryData.rotation[2]]
         : proceduralRotation;
 
       const scale: [number, number, number] = geometryData.scale
@@ -238,8 +235,20 @@ export const ProceduralDentalModel = ({
       return userTransform;
     }
 
-    // For gums, database transforms are handled inside GumMesh component
-    // So we just return procedural defaults here
+    // Check if we have database transforms (use as absolute values, not deltas)
+    const gumData = gumType === 'upper' ? upperGumData : lowerGumData;
+    if (gumData && (gumData.position || gumData.rotation || gumData.scale)) {
+      console.log(`[ProceduralDentalModel.getFinalGumTransform] ${gumType} gum: Using database transforms as absolute values`);
+      const dbTransform = {
+        position: gumData.position ? [gumData.position[0], gumData.position[1], gumData.position[2]] as [number, number, number] : proceduralPosition,
+        rotation: gumData.rotation ? [gumData.rotation[0], gumData.rotation[1], gumData.rotation[2]] as [number, number, number] : proceduralRotation,
+        scale: gumData.scale ? gumData.scale as [number, number, number] : proceduralScale,
+      };
+      console.log(`[ProceduralDentalModel.getFinalGumTransform] ${gumType} gum: Returning database transform:`, dbTransform);
+      return dbTransform;
+    }
+
+    // Fall back to procedural defaults
     const defaults = {
       position: proceduralPosition,
       rotation: proceduralRotation,
